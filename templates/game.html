@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+{% block bodyclass %}in-game{% endblock %}
+
+{% block main %}
+<div class="game">
+    <section class="stage-wrap">
+        <div class="stage-title window" id="stage-title"></div>
+        <div class="canvas-box">
+            <canvas id="map" width="992" height="672"></canvas>
+
+            <!-- Battle overlay -->
+            <div id="battle" class="battle hidden">
+                <div class="battle-field" id="battle-field">
+                    <div class="enemy">
+                        <div class="enemy-name" id="enemy-name"></div>
+                        <div class="bar enemy-hp"><div id="enemy-hp-fill"></div></div>
+                        <div class="chips" id="enemy-info"></div>
+                        <img id="enemy-img" alt="">
+                    </div>
+                </div>
+                <div class="battle-bottom">
+                    <div class="window battle-log" id="battle-log"></div>
+                    <div class="window battle-cmds" id="battle-cmds"></div>
+                </div>
+            </div>
+
+            <!-- Story dialogue overlay -->
+            <div id="dialog" class="dialog hidden">
+                <div class="window dialog-box">
+                    <div class="dialog-head">
+                        <img id="dialog-img" alt="">
+                        <b id="dialog-speaker"></b>
+                    </div>
+                    <div id="dialog-text" class="dialog-text"></div>
+                    <div id="dialog-options" class="dialog-options"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dpad">
+            <button data-dir="up">▲</button>
+            <button data-dir="left">◀</button>
+            <button data-dir="down">▼</button>
+            <button data-dir="right">▶</button>
+        </div>
+    </section>
+
+    <aside class="side">
+        <div class="window status">
+            <div class="status-head"><b id="hero-name"></b><span id="hero-level"></span></div>
+            <div class="stat-line"><span>HP</span><div class="bar hp"><div id="hp-fill"></div></div><span id="hp-text"></span></div>
+            <div class="stat-line"><span>MP</span><div class="bar mp"><div id="mp-fill"></div></div><span id="mp-text"></span></div>
+            <div class="stat-line"><span>EXP</span><div class="bar exp"><div id="exp-fill"></div></div><span id="exp-text"></span></div>
+            <div class="gold">💰 <span id="gold"></span> G</div>
+            <dl class="stats" id="stats"></dl>
+            <div class="chips" id="hero-chips"></div>
+        </div>
+
+        <div class="window message" id="message"></div>
+
+        <div class="window menu">
+            <button class="btn" data-menu="items">{{ t('items') }} <kbd>I</kbd></button>
+            <button class="btn" data-menu="equip">{{ t('equip') }} <kbd>E</kbd></button>
+            <button class="btn" data-menu="magic">{{ t('magic') }} <kbd>M</kbd></button>
+            <button class="btn" data-menu="save">{{ t('save_title') }}</button>
+            <button class="btn" data-menu="load">{{ t('load_menu') }}</button>
+            <button class="btn" data-menu="help">{{ t('help') }} <kbd>H</kbd></button>
+        </div>
+    </aside>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="window modal-box">
+        <div class="modal-head"><h2 id="modal-title"></h2><button class="close" id="modal-close" aria-label="close">✕</button></div>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script id="strings" type="application/json">{{ strings|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='tiles.js') }}"></script>
+<script src="{{ url_for('static', filename='game.js') }}"></script>
+{% endblock %}

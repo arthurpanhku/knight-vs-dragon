@@ -1,0 +1,77 @@
+{
+  "_comment": "Monsters. Stats are derived in engine.py from level x multipliers [hp, atk, def, spi, spd]. weak/resist use the five elements (fire, ice, thunder, venom, holy); a monster may have several weaknesses. template = sprite template in sprites.py; palette = [main, shade, accent].",
+
+  "skills": {
+    "bite":         {"name": "猛咬",       "name_en": "Bite",          "kind": "phys",  "mult": 1.4},
+    "charge":       {"name": "冲撞",       "name_en": "Charge",        "kind": "phys",  "mult": 1.6},
+    "poison":       {"name": "毒液喷射",   "name_en": "Venom Spit",    "kind": "magic", "element": "venom",   "mult": 1.2, "status": ["poison", 0.4]},
+    "sting":        {"name": "毒针",       "name_en": "Stinger",       "kind": "phys",  "element": "venom",   "mult": 1.4, "status": ["poison", 0.3]},
+    "fireball":     {"name": "火球",       "name_en": "Fireball",      "kind": "magic", "element": "fire",    "mult": 1.4, "status": ["burn", 0.2]},
+    "fire_breath":  {"name": "火焰吐息",   "name_en": "Fire Breath",   "kind": "magic", "element": "fire",    "mult": 1.9, "status": ["burn", 0.3]},
+    "ice_breath":   {"name": "寒冰吐息",   "name_en": "Frost Breath",  "kind": "magic", "element": "ice",     "mult": 1.9, "status": ["freeze", 0.2]},
+    "thunderbolt":  {"name": "落雷",       "name_en": "Thunderbolt",   "kind": "magic", "element": "thunder", "mult": 1.7, "status": ["stun", 0.2]},
+    "dark_wave":    {"name": "暗黑波动",   "name_en": "Shadow Wave",   "kind": "magic", "element": "shadow",  "mult": 1.8},
+    "whisper":      {"name": "梦魇低语",   "name_en": "Nightmare Whisper", "kind": "magic", "element": "shadow", "mult": 1.0, "status": ["confuse", 0.45]},
+    "hypnosis":     {"name": "催眠咒",     "name_en": "Hypnosis",      "kind": "magic", "element": "shadow",  "mult": 0.6, "status": ["sleep", 0.4]},
+    "drain":        {"name": "生命吸取",   "name_en": "Life Drain",    "kind": "drain", "mult": 1.3},
+    "regen":        {"name": "再生",       "name_en": "Regenerate",    "kind": "heal",  "mult": 0.12},
+    "war_cry":      {"name": "战吼",       "name_en": "War Cry",       "kind": "buff",  "mult": 1.3},
+    "smash":        {"name": "重击",       "name_en": "Crushing Blow", "kind": "phys",  "mult": 2.0, "status": ["stun", 0.15]},
+    "sand_storm":   {"name": "沙暴",       "name_en": "Sandstorm",     "kind": "magic", "element": "shadow",  "mult": 1.6, "status": ["confuse", 0.2]},
+    "meteor_fall":  {"name": "黑暗陨星",   "name_en": "Black Meteor",  "kind": "magic", "element": "shadow",  "mult": 2.4},
+    "cycle_chain":  {"name": "轮回之锁",   "name_en": "Chains of the Cycle", "kind": "magic", "element": "holy", "mult": 2.2, "status": ["stun", 0.3]},
+    "false_light":  {"name": "伪神之光",   "name_en": "False Radiance", "kind": "magic", "element": "holy",   "mult": 2.6, "status": ["confuse", 0.3]}
+  },
+
+  "monsters": {
+    "green_jelly":   {"name": "绿果冻", "name_en": "Green Jelly", "level": 1, "template": "blob", "palette": ["#59c95b", "#2f8a3a", "#b6f2a8"], "mult": [0.8, 0.8, 0.7, 0.5, 0.8], "weak": ["fire", "thunder"]},
+    "big_mouth_bat": {"name": "大嘴蝙蝠", "name_en": "Bigmouth Bat", "level": 2, "template": "bat", "palette": ["#7a5ca8", "#4a3570", "#e05a7a"], "mult": [0.8, 0.9, 0.7, 0.6, 1.4], "weak": ["thunder", "ice"]},
+    "wild_boar":     {"name": "野猪", "name_en": "Wild Boar", "level": 3, "template": "beast", "palette": ["#8b5a35", "#5c3a20", "#e8d3a8"], "mult": [1.2, 1.0, 1.0, 0.5, 0.9], "weak": ["venom", "fire"], "skills": ["charge"]},
+    "goblin":        {"name": "哥布林", "name_en": "Goblin", "level": 4, "template": "humanoid", "palette": ["#7fb04a", "#5a3b22", "#a33b2b"], "mult": [1.0, 1.1, 0.9, 0.6, 1.0], "weak": ["venom", "thunder"], "drops": [["herb", 0.3]]},
+    "goblin_chief":  {"name": "哥布林首领", "name_en": "Goblin Warlord", "level": 6, "template": "humanoid", "palette": ["#4f8a2a", "#3a2412", "#d4a017"], "mult": [4.2, 1.1, 1.0, 0.8, 1.0], "boss": true, "weak": ["venom", "fire"], "skills": ["smash", "war_cry"], "skill_rate": 0.35, "drops": [["power_seed", 1.0]]},
+
+    "mushroom_man":  {"name": "毒蘑菇人", "name_en": "Toadstool", "level": 6, "template": "plant", "palette": ["#c0392b", "#f3e6c8", "#ffffff"], "mult": [1.0, 0.9, 0.9, 1.0, 0.7], "weak": ["fire", "ice"], "resist": ["venom"], "skills": ["poison"], "drops": [["antidote", 0.3]]},
+    "forest_wolf":   {"name": "森林狼", "name_en": "Timber Wolf", "level": 7, "template": "beast", "palette": ["#7d8590", "#4b5058", "#f2f2f2"], "mult": [1.0, 1.2, 0.8, 0.5, 1.4], "weak": ["fire", "venom"], "skills": ["bite"]},
+    "killer_bee":    {"name": "杀人蜂", "name_en": "Killer Bee", "level": 8, "template": "insect", "palette": ["#f1c40f", "#2c2c2c", "#ffffff"], "mult": [0.8, 1.2, 0.8, 0.6, 1.6], "weak": ["fire", "ice"], "resist": ["venom"], "skills": ["sting"]},
+    "treant":        {"name": "树精", "name_en": "Treant", "level": 10, "template": "plant", "palette": ["#3e8e41", "#6b4423", "#a5d66f"], "mult": [1.6, 1.1, 1.3, 0.8, 0.6], "weak": ["fire", "venom"], "resist": ["thunder"], "skills": ["regen"], "drops": [["mana_water", 0.3]]},
+    "ancient_guard": {"name": "古树守卫", "name_en": "Elderwood Warden", "level": 12, "template": "golem", "palette": ["#2e6b30", "#5a3a1c", "#c8f560"], "mult": [6.0, 1.2, 1.2, 1.0, 0.7], "boss": true, "weak": ["fire", "venom"], "resist": ["ice"], "skills": ["smash", "regen"], "skill_rate": 0.35, "drops": [["life_seed", 1.0]]},
+
+    "cave_spider":   {"name": "洞穴蜘蛛", "name_en": "Cave Spider", "level": 12, "template": "insect", "palette": ["#4a3b5c", "#231a2e", "#e84545"], "mult": [1.0, 1.1, 0.9, 0.8, 1.3], "weak": ["fire", "holy"], "resist": ["venom"], "skills": ["poison"]},
+    "skeleton":      {"name": "骷髅骑士", "name_en": "Skeleton Knight", "level": 14, "template": "humanoid", "palette": ["#ecebe4", "#9a9a90", "#7a6a5a"], "mult": [1.1, 1.2, 1.0, 0.6, 1.0], "undead": true, "weak": ["holy", "fire", "thunder"], "resist": ["venom", "ice"], "drops": [["iron_helm", 0.06]]},
+    "gargoyle":      {"name": "石像鬼", "name_en": "Gargoyle", "level": 15, "template": "golem", "palette": ["#8a8f99", "#5d626b", "#ff6b3d"], "mult": [1.3, 1.1, 1.6, 0.8, 0.8], "weak": ["thunder", "holy"], "resist": ["ice", "venom"]},
+    "shadow_bat":    {"name": "暗影蝙蝠", "name_en": "Shadow Bat", "level": 16, "template": "bat", "palette": ["#2b2140", "#120c1e", "#b04aff"], "mult": [0.9, 1.2, 0.8, 1.1, 1.6], "weak": ["holy", "thunder"], "skills": ["drain", "hypnosis"], "skill_rate": 0.35},
+    "rock_troll":    {"name": "巨魔岩王", "name_en": "Rock Troll King", "level": 19, "template": "golem", "palette": ["#7b6a58", "#4a3e32", "#ffcc33"], "mult": [8.0, 1.3, 1.4, 0.8, 0.7], "boss": true, "weak": ["thunder", "ice"], "resist": ["venom"], "skills": ["smash", "war_cry"], "skill_rate": 0.35, "drops": [["guard_seed", 1.0]]},
+
+    "sand_worm":     {"name": "沙虫", "name_en": "Sandworm", "level": 19, "template": "dragon", "palette": ["#d9a75f", "#9c6d33", "#f4e1b5"], "mult": [1.4, 1.1, 1.0, 0.6, 0.8], "weak": ["ice", "thunder"], "resist": ["fire"], "skills": ["bite"]},
+    "scorpion":      {"name": "蝎子战士", "name_en": "Scorpion Warrior", "level": 21, "template": "insect", "palette": ["#c46a2d", "#6e3712", "#ffde59"], "mult": [1.1, 1.3, 1.2, 0.6, 1.1], "weak": ["ice", "holy"], "resist": ["venom", "fire"], "skills": ["sting"]},
+    "mummy":         {"name": "木乃伊", "name_en": "Mummy", "level": 23, "template": "humanoid", "palette": ["#e2d6b5", "#a8987a", "#5a2a6e"], "mult": [1.3, 1.2, 1.0, 0.8, 0.7], "undead": true, "weak": ["fire", "holy"], "resist": ["venom"], "drops": [["holy_water", 0.1]]},
+    "desert_bandit": {"name": "沙漠盗贼", "name_en": "Desert Bandit", "level": 24, "template": "humanoid", "palette": ["#d8a07a", "#3b2a56", "#c0392b"], "mult": [1.0, 1.3, 0.9, 0.8, 1.5], "weak": ["venom", "ice"], "drops": [["lucky_coin", 0.05], ["potion", 0.2]]},
+    "sphinx":        {"name": "狮身人面兽", "name_en": "Sphinx", "level": 27, "template": "beast", "palette": ["#e0b54a", "#8a6420", "#3a8fd0"], "mult": [9.5, 1.3, 1.3, 1.3, 1.1], "boss": true, "weak": ["ice", "venom"], "resist": ["fire"], "skills": ["sand_storm", "thunderbolt"], "skill_rate": 0.4, "drops": [["spirit_seed", 1.0], ["sage_staff", 1.0]]},
+
+    "snow_wolf":     {"name": "雪狼", "name_en": "Snow Wolf", "level": 27, "template": "beast", "palette": ["#e8f1f7", "#9fb7c8", "#4fc3f7"], "mult": [1.0, 1.3, 0.9, 0.6, 1.5], "weak": ["fire", "venom"], "resist": ["ice"], "skills": ["bite"]},
+    "ice_sprite":    {"name": "冰精灵", "name_en": "Ice Sprite", "level": 29, "template": "spirit", "palette": ["#9be7ff", "#4fa8d8", "#ffffff"], "mult": [0.9, 0.8, 0.9, 1.5, 1.3], "weak": ["fire", "thunder"], "resist": ["ice", "venom"], "skills": ["ice_breath"], "skill_rate": 0.4, "drops": [["mana_potion", 0.2]]},
+    "yeti":          {"name": "雪人", "name_en": "Yeti", "level": 31, "template": "golem", "palette": ["#f4f8fb", "#b8c6d1", "#5c7a99"], "mult": [1.6, 1.3, 1.1, 0.6, 0.8], "weak": ["fire", "venom"], "resist": ["ice"], "skills": ["smash"]},
+    "frost_knight":  {"name": "冰霜骑士", "name_en": "Frost Knight", "level": 33, "template": "humanoid", "palette": ["#7fb3d5", "#2e4a62", "#e3f2fd"], "mult": [1.3, 1.3, 1.3, 1.0, 1.0], "weak": ["fire", "thunder"], "resist": ["ice"], "drops": [["crystal_circlet", 0.05]]},
+    "frost_dragon":  {"name": "冰霜巨龙", "name_en": "Frost Wyrm", "level": 36, "template": "dragon", "palette": ["#8fd3fe", "#3a7bbf", "#ffffff"], "mult": [10.0, 1.35, 1.3, 1.3, 1.0], "boss": true, "weak": ["fire", "venom"], "resist": ["ice"], "skills": ["ice_breath", "bite"], "skill_rate": 0.45, "drops": [["magic_seed", 1.0], ["frost_brand", 1.0]]},
+
+    "bog_horror":    {"name": "沼泽怪", "name_en": "Bog Horror", "level": 36, "template": "blob", "palette": ["#5d6b3a", "#343d1e", "#c9d36a"], "mult": [1.5, 1.2, 1.0, 0.8, 0.7], "weak": ["fire", "thunder"], "resist": ["venom"], "skills": ["poison"]},
+    "ghost":         {"name": "幽灵", "name_en": "Wraith", "level": 38, "template": "spirit", "palette": ["#c9c3e6", "#7e74b0", "#3dffb0"], "mult": [1.0, 1.0, 1.2, 1.4, 1.3], "undead": true, "weak": ["holy", "thunder"], "resist": ["venom", "ice"], "skills": ["drain", "whisper"], "skill_rate": 0.35},
+    "zombie_mage":   {"name": "僵尸法师", "name_en": "Lich Acolyte", "level": 40, "template": "mage", "palette": ["#3b2f4f", "#7c9a6a", "#b388ff"], "mult": [1.2, 0.9, 1.0, 1.6, 0.9], "undead": true, "weak": ["holy", "fire"], "resist": ["venom"], "skills": ["dark_wave", "fireball"], "skill_rate": 0.5, "drops": [["ether", 0.08]]},
+    "young_hydra":   {"name": "九头蛇幼体", "name_en": "Young Hydra", "level": 42, "template": "dragon", "palette": ["#3f8f6f", "#1f4f3d", "#e8e05a"], "mult": [1.7, 1.3, 1.2, 1.0, 0.9], "weak": ["ice", "fire"], "resist": ["venom"], "skills": ["bite", "poison", "regen"], "skill_rate": 0.4},
+    "necromancer":   {"name": "死灵法师", "name_en": "Necromancer", "level": 46, "template": "mage", "palette": ["#1a1028", "#c9d6a0", "#7cffb2"], "mult": [10.5, 1.2, 1.2, 1.6, 1.1], "boss": true, "undead": true, "weak": ["holy", "fire"], "resist": ["venom", "ice"], "skills": ["dark_wave", "drain", "regen", "hypnosis"], "skill_rate": 0.5, "drops": [["swift_seed", 1.0], ["archmage_staff", 1.0]]},
+
+    "fire_lizard":   {"name": "火焰蜥蜴", "name_en": "Salamander", "level": 46, "template": "dragon", "palette": ["#e5532d", "#8f2c14", "#ffd23f"], "mult": [1.3, 1.3, 1.1, 1.0, 1.2], "weak": ["ice", "venom"], "resist": ["fire"], "skills": ["fireball"]},
+    "lava_golem":    {"name": "熔岩魔像", "name_en": "Magma Golem", "level": 48, "template": "golem", "palette": ["#4a2a20", "#2a1612", "#ff7b00"], "mult": [1.8, 1.3, 1.6, 0.8, 0.6], "weak": ["ice", "thunder"], "resist": ["fire", "venom"], "skills": ["smash"]},
+    "fire_elemental":{"name": "火元素", "name_en": "Fire Elemental", "level": 50, "template": "spirit", "palette": ["#ff8c1a", "#d13b0f", "#fff36b"], "mult": [1.1, 1.0, 1.0, 1.6, 1.3], "weak": ["ice", "thunder"], "resist": ["fire", "venom"], "skills": ["fire_breath"], "skill_rate": 0.45, "drops": [["fire_bomb", 0.3]]},
+    "hellhound":     {"name": "地狱犬", "name_en": "Hellhound", "level": 52, "template": "beast", "palette": ["#3a1a1a", "#1a0a0a", "#ff3b1f"], "mult": [1.3, 1.45, 1.0, 1.0, 1.5], "weak": ["ice", "holy"], "resist": ["fire"], "skills": ["fire_breath", "bite"], "skill_rate": 0.35},
+    "inferno_dragon":{"name": "炎狱魔龙", "name_en": "Inferno Drake", "level": 56, "template": "dragon", "palette": ["#b3201a", "#5a0d0a", "#ffb000"], "mult": [11.0, 1.4, 1.35, 1.4, 1.1], "boss": true, "weak": ["ice", "venom"], "resist": ["fire"], "skills": ["fire_breath", "smash"], "skill_rate": 0.45, "drops": [["life_seed", 1.0], ["dragonbane", 1.0]]},
+
+    "demon_knight":  {"name": "堕落骑士", "name_en": "Fallen Knight", "level": 56, "template": "humanoid", "palette": ["#3a3f4b", "#16181d", "#e0245e"], "mult": [1.4, 1.45, 1.4, 1.0, 1.1], "weak": ["holy", "thunder"], "skills": ["smash"]},
+    "dark_priest":   {"name": "暗黑祭司", "name_en": "Dark Cleric", "level": 58, "template": "mage", "palette": ["#2a0d2c", "#d8b0a0", "#ffd700"], "mult": [1.2, 1.0, 1.1, 1.7, 1.1], "weak": ["holy", "venom"], "skills": ["dark_wave", "regen", "hypnosis"], "skill_rate": 0.5, "drops": [["elixir", 0.04]]},
+    "castle_golem":  {"name": "魔像守卫", "name_en": "Castle Golem", "level": 60, "template": "golem", "palette": ["#5b5f73", "#2c2f3a", "#9b5cff"], "mult": [2.0, 1.4, 1.7, 0.8, 0.6], "weak": ["thunder", "ice"], "resist": ["venom"], "skills": ["smash"]},
+    "nightmare":     {"name": "梦魇", "name_en": "Nightmare", "level": 62, "template": "spirit", "palette": ["#1e1b3a", "#0a0818", "#ff2d6f"], "mult": [1.3, 1.3, 1.1, 1.6, 1.5], "weak": ["holy", "fire"], "skills": ["drain", "whisper"], "skill_rate": 0.45},
+    "demon_dragon":  {"name": "魔龙·维尔德雷克", "name_en": "Vyldrake the Demon Dragon", "level": 68, "template": "dragon", "palette": ["#5a2a80", "#24103a", "#ff1a40"], "mult": [14.0, 1.45, 1.4, 1.6, 1.2], "boss": true, "final": true, "weak": ["holy", "thunder"], "resist": ["venom", "fire"], "skills": ["meteor_fall", "dark_wave", "drain", "war_cry"], "skill_rate": 0.55},
+
+    "elder_true":    {"name": "轮回编织者·奥尔德里克", "name_en": "Aldric, Weaver of the Cycle", "level": 80, "template": "mage", "palette": ["#e8e0c8", "#f2c9a0", "#7cf2ff"], "mult": [13.0, 1.45, 1.4, 1.7, 1.3], "boss": true, "hidden": true, "weak": ["thunder", "ice"], "resist": ["holy", "fire"], "skills": ["cycle_chain", "false_light", "drain", "regen"], "skill_rate": 0.55}
+  }
+}

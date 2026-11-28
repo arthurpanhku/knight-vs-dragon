@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<section class="title-screen">
+    <h1 class="game-title small">{{ t('game_title') }}</h1>
+
+    <div class="title-grid">
+        <div class="window">
+            <h2>▶ {{ t('continue') }}</h2>
+            {% if current %}
+                <p>{{ current.name }} · Lv {{ current.level }} · {{ stage_label(current.stage) }}</p>
+                <form action="{{ url_for('resume') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn primary">{{ t('continue_btn') }}</button>
+                </form>
+            {% else %}
+                <p class="hint">{{ t('no_current') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="window">
+            <h2>▶ {{ t('new_adventure') }}</h2>
+            <form action="{{ url_for('new') }}" method="post"
+                  {% if current %}data-confirm="{{ t('confirm_new') }}"{% endif %}>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label>{{ t('knight_name') }} <input name="name" maxlength="12" placeholder="{{ t('default_name') }}" required></label>
+                <button class="btn">{{ t('set_out') }}</button>
+            </form>
+        </div>
+
+        <div class="window wide">
+            <h2>▶ {{ t('records') }}</h2>
+            <table class="saves">
+                {% for s in saves %}
+                <tr>
+                    <td class="slot">{{ t('slot') }} {{ s.slot }}</td>
+                    {% if s.empty %}
+                        <td colspan="3" class="hint">{{ t('empty') }}</td>
+                    {% else %}
+                        <td>{{ s.hero_name }} · Lv {{ s.level }} · {{ s.stage_name }}</td>
+                        <td class="hint">{{ s.saved_at }} UTC</td>
+                        <td class="row-actions">
+                            <form action="{{ url_for('load_slot_page') }}" method="post" class="inline"
+                                  {% if current %}data-confirm="{{ t('confirm_load') }}"{% endif %}>
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="slot" value="{{ s.slot }}">
+                                <button class="btn small">{{ t('load') }}</button>
+                            </form>
+                            <form action="{{ url_for('delete_slot') }}" method="post" class="inline"
+                                  data-confirm="{{ t('confirm_delete') }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="slot" value="{{ s.slot }}">
+                                <button class="btn small danger">{{ t('delete') }}</button>
+                            </form>
+                        </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="window wide">
+            <h2>▶ {{ t('endings') }} <span class="hint">{{ t('endings_found', n=found) }}</span></h2>
+            <div class="ending-grid">
+                {% for e in endings %}
+                <div class="ending-card {{ 'unlocked' if e.unlocked else 'locked' }} {{ 'hidden-ending' if e.hidden }}">
+                    <div class="ending-no">{{ t('hidden_ending') if e.hidden else t('ending_n', n=e.no) }}</div>
+                    {% if e.unlocked %}
+                        <div class="ending-title">{{ e.title }}</div>
+                        <div class="hint">{{ e.hero_name }} · Lv {{ e.level }}</div>
+                    {% else %}
+                        <div class="ending-title">{{ t('locked') }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // confirm() prompts for destructive forms (text comes from data-confirm)
+    document.querySelectorAll("form[data-confirm]").forEach((f) =>
+        f.addEventListener("submit", (e) => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));
+</script>
+{% endblock %}

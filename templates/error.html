@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %} · {{ code }}{% endblock %}
+
+{% block main %}
+<div class="window form-card">
+    <h2>▶ {{ t('error') }} ({{ code }})</h2>
+    <p>{{ message }}</p>
+    <a class="btn" href="{{ url_for('index') }}">{{ t('back_title') }}</a>
+</div>
+{% endblock %}

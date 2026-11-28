@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<section class="hero-banner">
+    <div class="sprite-parade">
+        <img src="{{ url_for('sprite', sprite_id='skeleton') }}" alt="">
+        <img src="{{ url_for('sprite', sprite_id='npc_1') }}" alt="">
+        <img class="big" src="{{ url_for('sprite', sprite_id='hero') }}" alt="">
+        <img src="{{ url_for('sprite', sprite_id='frost_dragon') }}" alt="">
+        <img class="big" src="{{ url_for('sprite', sprite_id='demon_dragon') }}" alt="">
+    </div>
+    <h1 class="game-title">{{ t('game_title') }}</h1>
+    <p class="subtitle">{{ t('tagline') }}</p>
+    <div class="window intro">
+        <ul>
+            <li>{{ t('feat_1') }}</li>
+            <li>{{ t('feat_2') }}</li>
+            <li>{{ t('feat_3') }}</li>
+            <li>{{ t('feat_4') }}</li>
+            <li>{{ t('feat_5') }}</li>
+        </ul>
+        <div class="actions">
+            <a class="btn primary" href="{{ url_for('register') }}">{{ t('register') }}</a>
+            <a class="btn" href="{{ url_for('login') }}">{{ t('login') }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

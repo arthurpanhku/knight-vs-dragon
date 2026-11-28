@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %} · {{ t('register') }}{% endblock %}
+
+{% block main %}
+<form class="window form-card" action="{{ url_for('register') }}" method="post">
+    <h2>▶ {{ t('register') }}</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>{{ t('username') }} <input name="username" autocomplete="username" minlength="3" maxlength="20" autofocus required></label>
+    <label>{{ t('password_hint') }} <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>{{ t('confirm_password') }} <input name="confirmation" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="btn primary">{{ t('register') }}</button>
+    <p class="hint">{{ t('have_account') }}<a href="{{ url_for('login') }}">{{ t('go_login') }}</a></p>
+</form>
+{% endblock %}

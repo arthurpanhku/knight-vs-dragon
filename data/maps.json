@@ -1,0 +1,714 @@
+{
+ "stages": [
+  {
+   "id": 1,
+   "name": "晨曦平原",
+   "name_en": "Dawn Plains",
+   "village": "晨曦村",
+   "village_en": "Dawnhold",
+   "theme": "plains",
+   "story": "艾尔德兰王国，魔法与剑的时代。每隔百年，魔龙便会在世界尽头苏醒。年轻的骑士从晨曦村出发了。",
+   "story_en": "The Kingdom of Eldran, an age of sword and sorcery. Every hundred years the Demon Dragon wakes at the edge of the world. A young knight sets out from Dawnhold.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": null,
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.08,
+   "monsters": [
+    "green_jelly",
+    "big_mouth_bat",
+    "wild_boar",
+    "goblin"
+   ],
+   "boss": "goblin_chief",
+   "inn_price": 6,
+   "shop": [
+    "wooden_sword",
+    "copper_sword",
+    "oak_staff",
+    "cloth_armor",
+    "leather_armor",
+    "leather_hat",
+    "pot_lid",
+    "wood_shield",
+    "herb",
+    "mana_water",
+    "antidote",
+    "poison_dart",
+    "flame_oil",
+    "smoke_bomb",
+    "return_wing"
+   ],
+   "chests": {
+    "20,4": "gold:60",
+    "14,14": "herb",
+    "25,14": "life_seed"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,T...............#T#,,,#",
+    "#,HH,HH,T................T#,,,#",
+    "#,,,S,,,T............~#..T#,,,#",
+    "#,,,,,,,T....~.....#CT##~T#,,,#",
+    "#,,,,,,,T.........T.#...T##,,,#",
+    "#,,,,,N,T................T#,,,#",
+    "#,,,,,,,TT...T~......~T..T#,,,#",
+    "#,,,,,,,T#...........T#..##,,,#",
+    "#,,,,,,,TT................#,,,#",
+    "#,,,,,,,T.....T#..........#,,,#",
+    "#,,,,,,,,.................B,>,#",
+    "#,,,,,,,T~.....T.........T#,,,#",
+    "#,,,,,,,T~T...TT~........T#,,,#",
+    "#,,,,,,,TTT..TC..........C#,,,#",
+    "#,,,,,,,T##...T..T........#,,,#",
+    "#,,,,,,,T###...T#T#TT~...##,,,#",
+    "#,,,I,,,TT#T..~TT#T#T#...T#,,,#",
+    "#,HH,HH,TT~T..T##T~#~T...~#,,,#",
+    "#,,,,,,,TT~T#T#T~TT~T~#..T#,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "翠绿森林",
+   "name_en": "Verdant Forest",
+   "village": "荆棘镇",
+   "village_en": "Thornwick",
+   "theme": "forest",
+   "story": "古老的森林被黑暗侵蚀，连树木都开始攻击旅人。",
+   "story_en": "Darkness has seeped into the old forest; even the trees attack travellers.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.09,
+   "monsters": [
+    "mushroom_man",
+    "forest_wolf",
+    "killer_bee",
+    "treant"
+   ],
+   "boss": "ancient_guard",
+   "inn_price": 15,
+   "shop": [
+    "copper_sword",
+    "iron_sword",
+    "magic_staff",
+    "leather_armor",
+    "mage_robe",
+    "chain_mail",
+    "iron_helm",
+    "wood_shield",
+    "iron_shield",
+    "herb",
+    "medicinal_herb",
+    "mana_water",
+    "antidote",
+    "fire_bomb",
+    "flame_oil",
+    "venom_oil",
+    "smoke_bomb",
+    "return_wing"
+   ],
+   "chests": {
+    "10,7": "gold:200",
+    "23,8": "medicinal_herb",
+    "15,17": "swift_seed",
+    "21,17": "diary_1"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,TTTT~~T~T~TTTTTTTT#,,,#",
+    "#,HH,HH,TTTTT......TTT~~TT#,,,#",
+    "#,,,S,,,T~~.........T~TTTT#,,,#",
+    "#,,,,,,,TTT..........TTTTT#,,,#",
+    "#,,,,,,,TTT...........~T~T#,,,#",
+    "#,,,,,N,TTT...............#,,,#",
+    "#,,,,,,,TTC............T..#,,,#",
+    "#,,,,,,,TTT.....T......CT.#,,,#",
+    "#,,,,,,,TTT............TT.#,,,#",
+    "#,,,,,,,TTTT..~TT....TTTT.#,,,#",
+    "#<,,,,,,,~TT...TT....T~TT.B,>,#",
+    "#,,,,,,,.......T..........#,,,#",
+    "#,,,,,,,T~~TT......~T.....#,,,#",
+    "#,,,,,,,TTT....T...~T....T#,,,#",
+    "#,,,,,,,TT~.....T......TTT#,,,#",
+    "#,,,,,,,TTT....T.......TTT#,,,#",
+    "#,,,I,,,TT~~...CT.T.TCTTTT#,,,#",
+    "#,HH,HH,TTTT...T...~T~TTT~#,,,#",
+    "#,,,,,,,T~TT..T...~T~T~T~~#,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "幽暗洞窟",
+   "name_en": "Gloom Cave",
+   "village": "深掘营地",
+   "village_en": "Deepdelve Camp",
+   "theme": "cave",
+   "story": "穿过山脉的唯一道路，是一条被骷髅骑士占据的古老矿道。",
+   "story_en": "The only road through the mountains is an old mine held by skeleton knights.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.1,
+   "monsters": [
+    "cave_spider",
+    "skeleton",
+    "gargoyle",
+    "shadow_bat"
+   ],
+   "boss": "rock_troll",
+   "inn_price": 30,
+   "shop": [
+    "iron_sword",
+    "viper_fang",
+    "steel_sword",
+    "magic_staff",
+    "chain_mail",
+    "iron_armor",
+    "iron_helm",
+    "steel_helm",
+    "iron_shield",
+    "lucky_coin",
+    "medicinal_herb",
+    "mana_water",
+    "antidote",
+    "panacea",
+    "sleep_powder",
+    "fire_bomb",
+    "storm_oil",
+    "holy_oil",
+    "return_wing"
+   ],
+   "chests": {
+    "11,5": "gold:500",
+    "25,19": "spirit_seed",
+    "15,17": "potion",
+    "23,7": "magic_seed",
+    "11,19": "diary_2"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,#.......#.......#.#,,,#",
+    "#,HH,HH,#.#.#.#.##.##.#.#.#,,,#",
+    "#,,,S,,,#.#...#.......#...#,,,#",
+    "#,,,,,,,#.###.####.########,,,#",
+    "#,,,,,,,#.#C#...#...#.....#,,,#",
+    "#,,,,,N,#.#.###.#.#.#.###.#,,,#",
+    "#,,,,,,,#.........#....C#.#,,,#",
+    "#,,,,,,,#####..####.#####.#,,,#",
+    "#,,,,,,,#.................#,,,#",
+    "#,,,,,,,###########.#..##.#,,,#",
+    "#<,,,,,,,.#.............#.B,>,#",
+    "#,,,,,,,#.#.#####.#####.#.#,,,#",
+    "#,,,,,,,#...#.......#...#.#,,,#",
+    "#,,,,,,,######.##.#.#.#.#.#,,,#",
+    "#,,,,,,,#.........#...#.#.#,,,#",
+    "#,,,,,,,#.###########.###.#,,,#",
+    "#,,,I,,,#.....#C......#...#,,,#",
+    "#,HH,HH,#.###.#########.###,,,#",
+    "#,,,,,,,#..C#............C#,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "炎热沙漠",
+   "name_en": "Scorching Desert",
+   "village": "绿洲集市",
+   "village_en": "Oasis Bazaar",
+   "theme": "desert",
+   "story": "烈日下的金色沙海。狮身人面兽守护着通往北方的古代神殿。",
+   "story_en": "A golden sea of sand under a merciless sun. A sphinx guards the ancient temple to the north.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.1,
+   "monsters": [
+    "sand_worm",
+    "scorpion",
+    "mummy",
+    "desert_bandit"
+   ],
+   "boss": "sphinx",
+   "inn_price": 60,
+   "shop": [
+    "steel_sword",
+    "flame_blade",
+    "sage_staff",
+    "iron_armor",
+    "mithril_mail",
+    "steel_helm",
+    "tower_shield",
+    "swift_boots",
+    "potion",
+    "medicinal_herb",
+    "mana_potion",
+    "antidote",
+    "panacea",
+    "ice_crystal",
+    "frost_oil",
+    "holy_oil",
+    "sleep_powder",
+    "return_wing"
+   ],
+   "chests": {
+    "19,11": "gold:1200",
+    "20,17": "power_seed",
+    "11,8": "potion",
+    "23,8": "luck_seed"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,T.......TT#TT#TTT##,,,#",
+    "#,HH,HH,T.................#,,,#",
+    "#,,,S,,,T.................#,,,#",
+    "#,,,,,,,T....T..........#T#,,,#",
+    "#,,,,,,,T....TT........TT##,,,#",
+    "#,,,,,N,T..............#T##,,,#",
+    "#,,,,,,,T..............#TT#,,,#",
+    "#,,,,,,,TT#C#.......#.#CT##,,,#",
+    "#,,,,,,,TT#T##.....T#T....#,,,#",
+    "#,,,,,,,T.T##......###T...#,,,#",
+    "#<,,,,,,,..T.....#TCTT....B,>,#",
+    "#,,,,,,,T...........#.....#,,,#",
+    "#,,,,,,,TT#...............#,,,#",
+    "#,,,,,,,T##...............#,,,#",
+    "#,,,,,,,T.................#,,,#",
+    "#,,,,,,,T.................#,,,#",
+    "#,,,I,,,T.......TT.#CT....#,,,#",
+    "#,HH,HH,T....TT#T#T#TT#T..#,,,#",
+    "#,,,,,,,TT...T##TT#T##T####,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "冰封雪原",
+   "name_en": "Frozen Tundra",
+   "village": "霜火村",
+   "village_en": "Frostfire Hamlet",
+   "theme": "snow",
+   "story": "永不融化的冰原上，沉睡着一头冰霜巨龙。",
+   "story_en": "On the never-melting ice sleeps a great frost wyrm.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.11,
+   "monsters": [
+    "snow_wolf",
+    "ice_sprite",
+    "yeti",
+    "frost_knight"
+   ],
+   "boss": "frost_dragon",
+   "inn_price": 110,
+   "shop": [
+    "flame_blade",
+    "storm_hammer",
+    "sage_staff",
+    "mithril_mail",
+    "sage_robe",
+    "crystal_circlet",
+    "tower_shield",
+    "power_ring",
+    "potion",
+    "mana_potion",
+    "panacea",
+    "fire_bomb",
+    "thunder_orb",
+    "flame_oil",
+    "storm_oil",
+    "holy_water",
+    "return_wing"
+   ],
+   "chests": {
+    "10,8": "gold:2500",
+    "21,7": "guard_seed",
+    "14,3": "mana_potion",
+    "12,19": "life_seed",
+    "24,19": "diary_3"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,T#...TT~T~~T~....T#,,,#",
+    "#,HH,HH,T~....TTT##......##,,,#",
+    "#,,,S,,,T.....C~T#~...#T.~#,,,#",
+    "#,,,,,,,T.....~~#TT...~T.~#,,,#",
+    "#,,,,,,,T......T#~.......T#,,,#",
+    "#,,,,,N,T..T.........~...~#,,,#",
+    "#,,,,,,,T.~~.......#TC...~#,,,#",
+    "#,,,,,,,T~C~......#~T~..#~#,,,#",
+    "#,,,,,,,T.........~##TT.T~#,,,#",
+    "#,,,,,,,T............T#.T##,,,#",
+    "#<,,,,,,,............~....B,>,#",
+    "#,,,,,,,.................##,,,#",
+    "#,,,,,,,T................~#,,,#",
+    "#,,,,,,,T.................#,,,#",
+    "#,,,,,,,T.................#,,,#",
+    "#,,,,,,,T.......T##......T#,,,#",
+    "#,,,I,,,T#.....~TT~......##,,,#",
+    "#,HH,HH,TT~..............~#,,,#",
+    "#,,,,,,,T~T~C.......TT#.C##,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "亡灵沼泽",
+   "name_en": "Deadmire Swamp",
+   "village": "灯火庇护所",
+   "village_en": "Lantern Refuge",
+   "theme": "swamp",
+   "story": "死灵法师在毒雾弥漫的沼泽中召唤着亡者大军。",
+   "story_en": "In the poisoned mists of the swamp, a necromancer raises an army of the dead.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.11,
+   "monsters": [
+    "bog_horror",
+    "ghost",
+    "zombie_mage",
+    "young_hydra"
+   ],
+   "boss": "necromancer",
+   "inn_price": 180,
+   "shop": [
+    "frost_brand",
+    "moon_blade",
+    "star_staff",
+    "sage_robe",
+    "dragon_mail",
+    "crystal_circlet",
+    "dragon_helm",
+    "mirror_shield",
+    "spirit_pendant",
+    "potion",
+    "mana_potion",
+    "panacea",
+    "ice_crystal",
+    "thunder_orb",
+    "holy_water",
+    "holy_oil",
+    "sleep_powder",
+    "return_wing"
+   ],
+   "chests": {
+    "16,6": "gold:4000",
+    "25,15": "dragon_eye",
+    "14,19": "ether",
+    "22,6": "spirit_seed",
+    "10,17": "diary_4"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,TTT~~T~...~~~T~T~~#,,,#",
+    "#,HH,HH,T~.............~T~#,,,#",
+    "#,,,S,,,T................~#,,,#",
+    "#,,,,,,,T......~...~~~....#,,,#",
+    "#,,,,,,,T.....~~~..~T~....#,,,#",
+    "#,,,,,N,T......TC..T~~C~~T#,,,#",
+    "#,,,,,,,T.......~......T~~#,,,#",
+    "#,,,,,,,T......~.........T#,,,#",
+    "#,,,,,,,T~......T.........#,,,#",
+    "#,,,,,,,T...............~.#,,,#",
+    "#<,,,,,,,.................B,>,#",
+    "#,,,,,,,T..............~~.#,,,#",
+    "#,,,,,,,T..............~~.#,,,#",
+    "#,,,,,,,T..............~~.#,,,#",
+    "#,,,,,,,TT..............TC#,,,#",
+    "#,,,,,,,T~.............~~T#,,,#",
+    "#,,,I,,,T~C...........~~TT#,,,#",
+    "#,HH,HH,T~~TT.........T~~~#,,,#",
+    "#,,,,,,,T~T~~~C......~~~T~#,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "熔岩火山",
+   "name_en": "Ashen Volcano",
+   "village": "灰烬哨站",
+   "village_en": "Ashfoot Outpost",
+   "theme": "volcano",
+   "story": "沸腾的岩浆之河环绕着火山口，炎狱魔龙在那里等待挑战者。",
+   "story_en": "Rivers of magma ring the crater, where an inferno drake awaits challengers.",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.12,
+   "monsters": [
+    "fire_lizard",
+    "lava_golem",
+    "fire_elemental",
+    "hellhound"
+   ],
+   "boss": "inferno_dragon",
+   "inn_price": 260,
+   "shop": [
+    "moon_blade",
+    "dragonbane",
+    "star_staff",
+    "dragon_mail",
+    "holy_armor",
+    "dragon_helm",
+    "mirror_shield",
+    "guardian_charm",
+    "holy_potion",
+    "ether",
+    "panacea",
+    "ice_crystal",
+    "frost_oil",
+    "holy_water",
+    "return_wing"
+   ],
+   "chests": {
+    "12,14": "gold:6000",
+    "24,16": "world_tree_staff",
+    "20,10": "holy_potion",
+    "19,1": "power_seed",
+    "13,1": "diary_5"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,T#~~#C.####C......#,,,#",
+    "#,HH,HH,T~#....~~#........#,,,#",
+    "#,,,S,,,T#.....##.....##..#,,,#",
+    "#,,,,,,,T............#~#..#,,,#",
+    "#,,,,,,,T............~#...#,,,#",
+    "#,,,,,N,T............~~..~#,,,#",
+    "#,,,,,,,T................~#,,,#",
+    "#,,,,,,,T................~#,,,#",
+    "#,,,,,,,T#...............~#,,,#",
+    "#,,,,,,,T........~~.C#....#,,,#",
+    "#<,,,,,,,...........##....B,>,#",
+    "#,,,,,,,T.................#,,,#",
+    "#,,,,,,,T........##~...~~##,,,#",
+    "#,,,,,,,T#~#C~.####....~###,,,#",
+    "#,,,,,,,T~~#~~~~~~~.....#~#,,,#",
+    "#,,,,,,,T~##~~~~~##.....C##,,,#",
+    "#,,,I,,,T~~~~~~~~~##....###,,,#",
+    "#,HH,HH,T~~~~~~~~~##~...#~#,,,#",
+    "#,,,,,,,T#~##~#~~~#~#~..~~#,,,#",
+    "###############################"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "魔龙城",
+   "name_en": "Dragon's Citadel",
+   "village": "最后的营地",
+   "village_en": "The Last Camp",
+   "theme": "castle",
+   "story": "漆黑的魔龙城耸立在世界尽头。传说每一代骑士都在这里与魔龙决战……",
+   "story_en": "The black citadel looms at the world's end. Legend says every generation's knight fought the Dragon here...",
+   "npc": [
+    6,
+    6
+   ],
+   "width": 31,
+   "height": 21,
+   "start": [
+    3,
+    11
+   ],
+   "back_stairs": [
+    1,
+    11
+   ],
+   "exit": [
+    28,
+    11
+   ],
+   "boss_pos": [
+    26,
+    11
+   ],
+   "encounter_rate": 0.12,
+   "monsters": [
+    "demon_knight",
+    "dark_priest",
+    "castle_golem",
+    "nightmare"
+   ],
+   "boss": "demon_dragon",
+   "inn_price": 400,
+   "shop": [
+    "dragonbane",
+    "holy_armor",
+    "guardian_charm",
+    "holy_potion",
+    "ether",
+    "elixir",
+    "panacea",
+    "ice_crystal",
+    "thunder_orb",
+    "holy_water",
+    "storm_oil",
+    "holy_oil",
+    "return_wing"
+   ],
+   "chests": {
+    "11,5": "hero_sword",
+    "19,3": "hero_armor",
+    "21,11": "hero_shield",
+    "15,13": "hero_crown",
+    "23,17": "elixir"
+   },
+   "tiles": [
+    "###############################",
+    "#,,,,,,,#.......#.........#,,,#",
+    "#,HH,HH,#####.#.#.###.###.#,,,#",
+    "#,,,S,,,#.......#..C#.....#,,,#",
+    "#,,,,,,,#.#####.#####.#.###,,,#",
+    "#,,,,,,,#.#C..#...#...#.#.#,,,#",
+    "#,,,,,N,#.##..###...###.#.#,,,#",
+    "#,,,,,,,#.#.......#...#.#.#,,,#",
+    "#,,,,,,,#.#..##.#.##..#.#.#,,,#",
+    "#,,,,,,,#.#.....#.....#...#,,,#",
+    "#,,,,,,,#.#.###.#########.#,,,#",
+    "#<,,,,,,,.#...#......C#...B,>,#",
+    "#,,,,,,,#####.###.#####.###,,,#",
+    "#,,,,,,,#...#.#C#.......#.#,,,#",
+    "#,,,,,,,#.#.#.#.#######.#.#,,,#",
+    "#,,,,,,,#.#.....#.........#,,,#",
+    "#,,,,,,,#.###.#.#.#######.#,,,#",
+    "#,,,I,,,#.#.....#......C#.#,,,#",
+    "#,HH,HH,#.#.#######.#..##.#,,,#",
+    "#,,,,,,,#.................#,,,#",
+    "###############################"
+   ]
+  }
+ ]
+}

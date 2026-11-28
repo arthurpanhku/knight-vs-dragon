@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ 'en' if lang == 'en' else 'zh-CN' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ t('game_title') }}{% block title %}{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('sprite', sprite_id='hero') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+    <header class="topbar">
+        <a class="logo" href="{{ url_for('index') }}">
+            <img src="{{ url_for('sprite', sprite_id='hero') }}" alt="">
+            <span>{{ t('game_title') }}</span>
+        </a>
+        <nav>
+            <a class="lang" href="{{ url_for('set_lang', code='zh' if lang == 'en' else 'en', next=request.path) }}">🌐 {{ t('lang_switch') }}</a>
+            {% if session.user_id %}
+                <span class="who">{{ t('adventurer') }}：{{ session.username }}</span>
+                <form action="{{ url_for('logout') }}" method="post" class="inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="link">{{ t('logout') }}</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}">{{ t('login') }}</a>
+                <a href="{{ url_for('register') }}">{{ t('register') }}</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flashes">
+                {% for m in messages %}<div class="window flash">{{ m }}</div>{% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>{% block main %}{% endblock %}</main>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
