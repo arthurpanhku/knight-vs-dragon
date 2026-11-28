@@ -1,5 +1,5 @@
 # 骑士vs魔龙 · Knight vs Dragon
-#### Video Demo: <URL HERE>
+#### Video Demo: https://www.youtube.com/watch?v=z01Tixz7abM
 #### Description:
 
 Knight vs Dragon (骑士vs魔龙) is a bilingual (Chinese / English) browser RPG written with Python, Flask, SQLite, HTML, CSS and vanilla JavaScript. It is set in the Kingdom of Eldran in an age of sword and sorcery. Every hundred years the Demon Dragon wakes at the edge of the world, and a young knight sets out from the village of Dawnhold to slay it. The player creates an account, names their knight and crosses eight regions (Dawn Plains, Verdant Forest, Gloom Cave, Scorching Desert, Frozen Tundra, Deadmire Swamp, Ashen Volcano and the Dragon's Citadel). Along the way they walk a tile map, talk to villagers, open treasure chests, shop, rest at inns, fight turn-based battles and bosses, level up and learn sword arts and spells. Progress can be saved and loaded in three slots, and the language can be switched at any moment from the top bar.
