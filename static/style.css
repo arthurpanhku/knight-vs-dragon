@@ -231,5 +231,9 @@ body.in-game main { padding: 12px; }
 .ending-title { font-weight: 800; margin: 4px 0; }
 .ending-big { color: #ffe48a; letter-spacing: 4px; margin: 6px 0 14px; }
 .element-chart { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 960px) { .ending-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) {
+    .ending-grid { grid-template-columns: repeat(2, 1fr); }
+    /* on phones the map is too short to hold the dialogue box: cover the screen instead */
+    .dialog { position: fixed; z-index: 40; align-items: center; }
+}
 .stats div:last-child { grid-column: 1 / -1; }

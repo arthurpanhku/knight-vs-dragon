@@ -576,7 +576,6 @@ def attack_element(state, battle=None):
 
 
 def _inflict_enemy(state, battle, status, log, chance, rng):
-    m = MONSTERS[battle["monster"]]
     boss = battle["boss"]
     if boss:
         chance *= 0.5

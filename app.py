@@ -34,7 +34,8 @@ def _secret_key():
         return os.environ["SECRET_KEY"]
     path = os.path.join(app.root_path, ".secret_key")
     if not os.path.exists(path):
-        with open(path, "w") as f:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)   # readable by the owner only
+        with os.fdopen(fd, "w") as f:
             f.write(secrets.token_hex(32))
     with open(path) as f:
         return f.read().strip()
